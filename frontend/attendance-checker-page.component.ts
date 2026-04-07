@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-attendance-checker-page',
   standalone: true,
-  imports: [RouterLink],
   template: `
     <main class="layout">
-      <a class="back" routerLink="/">← apps</a>
+      <a class="back" href="/" (click)="navigateBack($event)">← apps</a>
       <h1>attendance-checker</h1>
       <p class="subtitle">Esta app es un placeholder para futuras funcionalidades.</p>
       <section class="panel">
@@ -22,4 +20,9 @@ import { RouterLink } from '@angular/router';
     .panel { border: 1px solid #222; background: #141414; padding: 16px; margin-top: 16px; }
   `]
 })
-export class AttendanceCheckerPageComponent {}
+export class AttendanceCheckerPageComponent {
+  navigateBack(e: Event) {
+    e.preventDefault();
+    document.dispatchEvent(new CustomEvent('app-navigate', { bubbles: true, detail: '/' }));
+  }
+}
