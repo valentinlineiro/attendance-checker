@@ -5,7 +5,6 @@ import { Component } from '@angular/core';
   standalone: true,
   template: `
     <main class="layout">
-      <a class="back" href="/" (click)="navigateBack($event)">← apps</a>
       <h1>attendance-checker</h1>
       <p class="subtitle">Esta app es un placeholder para futuras funcionalidades.</p>
       <section class="panel">
@@ -15,14 +14,8 @@ import { Component } from '@angular/core';
   `,
   styles: [`
     .layout { max-width: 860px; margin: 0 auto; padding: 24px; }
-    .back { color: #999; text-decoration: none; font-size: 13px; }
     .subtitle { color: #888; }
     .panel { border: 1px solid #222; background: #141414; padding: 16px; margin-top: 16px; }
   `]
 })
-export class AttendanceCheckerPageComponent {
-  navigateBack(e: Event) {
-    e.preventDefault();
-    document.dispatchEvent(new CustomEvent('app-navigate', { bubbles: true, detail: '/' }));
-  }
-}
+export class AttendanceCheckerPageComponent {}
